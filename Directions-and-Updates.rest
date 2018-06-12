@@ -1,9 +1,36 @@
 Currently, this is Python 2.+ with a ``from __future__ import print_function`` and explicit references to ``object`` in class definitions. That's got to change. And there are some other immediately bothersome problems.
 
-Some changes:
+Initial Changes
+===============
+
+A few things should be done immediately.
 
 1. Add a section to create ``.nojekyll`` and ``index.html`` pages. It's part of "Additional Files" section. The tangler can create these and GitHub *should* honor them. See issue #1. 
 
 2. Correct all code blocks to be purely Python 3. Also. Replace my old idiosyncratic spacing with proper black-style spacing so the resulting ``.py`` files have a respectable pylint score.
 
 3. Correct the various locations the version number is placed to clearly say "3.1" everywhere. Note that this kind of various substitution doesn't work out will with ``@d version @{3.1@}`` and ``@<version@>`` because there's a bias toward "code block" and the resulting overheads when weaving.  A improvement is to put a ``version`` or ``release`` variable into the global context so ``@{version@}`` or ``@{release@}`` works.
+
+Purging All Markup From The Code
+================================
+
+The idea is to create some kind of "use this around code blocks" and "use this around code references" definitions. These would eliminate the markup-specific subclasses of Tangle and Weave. It would eliminate markup detection, also.
+
+These are "meta-macros" that provide consistent markup application without the need for repetition.
+
+When authoring in HTML, for example, we might include the following definitions. 
+
+::
+
+    @d _code @{<a name="_chunk_id"></a><pre>\n_chunk\n</pre>@}
+
+And
+
+::
+
+    @d _reference @{<a href="_chunk_id">_chunk_name</a>@}
+
+The names ``_code`` and ``_reference`` are reserved chunk names. Their part of a "meta" chunk collection.
+Within the meta chunks, the  ``_chunk_id``, ``_chunk_name``, and ``_chunk`` items have the chunk's internal ID and the chunk's name, and the body of the chunk. 
+
+The ``@f``, ``@m`` and ``@r``, similarly, would benefit from some kind of markup definition in the source file, freeing the pywebtool from knowing *anything* about the target markup language.
