@@ -4,4 +4,4 @@ The Py-Web-Tool follows the idea of Knuth's Web tool to combine source and publi
 
 The idea of "any markup language" is partially implemented through a series of subclasses that handle some common aspects of the markup. This needs to be refined a bit so that the few pieces of markup "macro" definitions are outside the code.
 
-First things first. See `Directions-and-Updates`_ for the first few changes required.
+First things first. See `Directions and Updates <Directions-and-Updates>`_ for the first few changes required.
