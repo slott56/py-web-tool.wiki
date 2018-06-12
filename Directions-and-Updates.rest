@@ -30,7 +30,7 @@ And
 
     @d _reference @{<a href="_chunk_id">_chunk_name</a>@}
 
-The names ``_code`` and ``_reference`` are reserved chunk names. Their part of a "meta" chunk collection.
+The names ``_code`` and ``_reference`` are reserved chunk names. They're part of a "meta" chunk collection.
 Within the meta chunks, the  ``_chunk_id``, ``_chunk_name``, and ``_chunk`` items have the chunk's internal ID and the chunk's name, and the body of the chunk. 
 
 The ``@f``, ``@m`` and ``@r``, similarly, would benefit from some kind of markup definition in the source file, freeing the pywebtool from knowing *anything* about the target markup language.
