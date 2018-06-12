@@ -1,8 +1,4 @@
-The Py-Web-Tool follows the idea of Knuth's Web tool to combine source and publication-ready markup. There's a Tangle and a Weave mode. 
-
-The idea of "any markup language" is partially implemented through a series of subclasses that handle some common aspects of the markup.
-
-Currently, it's Python 2.+ with a ``from __future__ import print_function`` and explicit references to ``object`` in class definitions.
+Currently, this is Python 2.+ with a ``from __future__ import print_function`` and explicit references to ``object`` in class definitions. That's got to change. And there are some other immediately bothersome problems.
 
 Some changes:
 
