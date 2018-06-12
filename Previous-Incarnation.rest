@@ -1,0 +1,24 @@
+See https://sourceforge.net/projects/pywebtool/ for the previous incarnation of this idea. 
+
+Why move? GitHub is slightly simpler to use.
+
+Here's the old bug list: https://sourceforge.net/p/pywebtool/bugs/
+
+I'm not sure if these should be carried forward as issues here. I'd rather not, and start fresh with a v3 implementation which (hopefully) addresses the markup problems previous versions had. The idea is to create some kind of "use this around code blocks" and "use this around code references" definitions.
+
+When authoring in HTML, for example, we might have a 
+
+::
+
+    @d _code_before @{<a name="_chunk_id"></a><pre>@}
+    @d _code_after @{</pre>@}
+
+And
+
+::
+
+    @d _reference @{<a href="_chunk_id">_chunk_name</a>@}
+
+The idea is that the ``_name`` is a namespace with the chunk's internal ID and the chunk's name.
+
+The ``@f``, ``@m`` and ``@r``, similarly, would benefit from some kind of markup definition in the source file, freeing the pywebtool from knowing *anything* about the target markup language.
