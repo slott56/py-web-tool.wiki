@@ -11,10 +11,10 @@ A few things should be done immediately.
 
 3. Correct the various locations the version number is placed to clearly say "3.1" everywhere. Note that this kind of various substitution doesn't work out will with ``@d version @{3.1@}`` and ``@<version@>`` because there's a bias toward "code block" and the resulting overheads when weaving.  A improvement is to put a ``version`` or ``release`` variable into the global context so ``@{version@}`` or ``@{release@}`` works.
 
-Purging All Markup From The Code
+Replacing The Markup In The Code
 ================================
 
-The idea is to create some kind of "use this around code blocks" and "use this around code references" definitions. These would eliminate the markup-specific subclasses of Tangle and Weave. It would eliminate markup detection, also.
+One idea is to create some kind of "use this around code blocks" and "use this around code references" definitions. These would eliminate the markup-specific subclasses of Tangle and Weave. It would eliminate markup detection, also.
 
 These are "meta-macros" that provide consistent markup application without the need for repetition.
 
@@ -34,3 +34,10 @@ The names ``_code`` and ``_reference`` are reserved chunk names. They're part of
 Within the meta chunks, the  ``_chunk_id``, ``_chunk_name``, and ``_chunk`` items have the chunk's internal ID and the chunk's name, and the body of the chunk. 
 
 The ``@f``, ``@m`` and ``@r``, similarly, would benefit from some kind of markup definition in the source file, freeing the pywebtool from knowing *anything* about the target markup language.
+
+Eliminating the Markup Entirely
+===============================
+
+Using something like the Pandoc (or RST) Abstract Syntax Tree can eliminate markup. The idea here is to create the AST and then emit specific markup from the AST using Pandoc. 
+
+This has the advantage of utterly divorcing all PyWeb processing any specific markup language. It requires a reference to the Pandoc AST as part fo the `requirements.txt` and `setup.py`. 
