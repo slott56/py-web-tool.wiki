@@ -9,7 +9,7 @@ A few things should be done immediately.
 
 2. Correct all code blocks to be purely Python 3. Also. Replace my old idiosyncratic spacing with proper black-style spacing so the resulting ``.py`` files have a respectable pylint score.
 
-3. Correct the various locations the version number is placed to clearly say "3.1" everywhere. Note that this kind of various substitution doesn't work out will with ``@d version @{3.1@}`` and ``@<version@>`` because there's a bias toward "code block" and the resulting overheads when weaving.  A improvement is to put a ``version`` or ``release`` variable into the global context so ``@{version@}`` or ``@{release@}`` works.
+3. Correct the various locations the version number is placed to clearly say "3.1" everywhere. Note that this kind of  substitution doesn't work out will with ``@d version @{3.1@}`` and ``@<version@>`` because there's a bias toward "code block" and the resulting overheads when weaving.  A improvement is to put a ``version`` or ``release`` variable into the global context so ``@{version@}`` or ``@{release@}`` works.
 
 Replacing The Markup In The Code
 ================================
