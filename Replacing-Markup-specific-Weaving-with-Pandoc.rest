@@ -14,4 +14,6 @@ The project would become dependent on Python libraries that support Pandoc.  The
 * pypandoc
   builds ast from native pandoc and other formats
 * panflute
-  helps builds custom filters (like perhaps for .w files) for pandoc in python
+  helps builds custom filters_ (like perhaps for .w files) for pandoc in python
+
+.. _filters: https://lee-phillips.org/panflute-gnuplot/
