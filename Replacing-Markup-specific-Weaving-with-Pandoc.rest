@@ -16,4 +16,18 @@ The project would become dependent on Python libraries that support Pandoc.  The
 * panflute
   helps builds custom filters_ (like perhaps for .w files) for pandoc in python
 
+A typical workflow_ as supported by the current implementation of the code involves:
+
+1.   write code and documentation in a file with extension 'w'
+2.   weave the document into an RST output
+3.   create any number of filters (saved in 'py' files and importing panflute) to extend the RST markup if desired
+4.   create a pipeline for converting the output as desired.  The pipeline is a 'py' file that:
+    a.  imports pypandoc
+    b.  uses pandoc to convert RST to standalone JSON
+    c.  passes the standalone JSON to any or all of the filters
+    d.  converts the final output back to HTML
+
+The use of JSON as an intermediate step is optional but conforms to the standard pandoc convention
+
 .. _filters: https://lee-phillips.org/panflute-gnuplot/
+.. _workflow: https://pages.charlesreid1.com/how-do-i-pandoc/filtering_custom/
