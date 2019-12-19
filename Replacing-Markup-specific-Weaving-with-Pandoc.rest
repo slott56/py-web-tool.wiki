@@ -25,7 +25,7 @@ A typical workflow_ as supported by the current implementation of the code invol
     a.  imports pypandoc
     b.  uses pandoc to convert RST to standalone JSON
     c.  passes the standalone JSON to any or all of the filters
-    d.  converts the final output back to HTML
+    d.  converts the final output to HTML (or any desired output format)
 
 The use of JSON as an intermediate step is optional but conforms to the standard pandoc convention
 
