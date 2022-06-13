@@ -18,28 +18,30 @@ Within each chunk are a series of commands.
 
 - XrefCommand superclass for the cross-reference summary commands. 
 
-  - FileXrefCommand class for an output file cross-reference. The @f command.
+  - FileXrefCommand class for an output file cross-reference. The `@f` command.
 
-  - MacroXrefCommand class for a named chunk cross-reference. The @m command.
+  - MacroXrefCommand class for a named chunk cross-reference. The `@m` command.
 
-  - UserIdXrefCommand class for a user identifier cross-reference. The @u command.
+  - UserIdXrefCommand class for a user identifier cross-reference. The `@u` command.
 
+The outline of weaving is always this nested set of loops.
 
 ```
-    {% for chunk in web -%}
-        {% for command in chunk -%}
-            {% if command.type.TextCommand %}{{text(command)}}
-            {% elif command.type.CodeCommand %}{{code(command)}}
-            {% elif command.type.ReferenceCommand %}{{ref(command)}}
-            {% elif command.type.FileXrefCommand %}{% for file in web.files -%}{{file}}{%- endfor %}
-            {% elif command.type.MacroXrefCommand %}{% for macro in web.macros -%}{{macro}}{%- endfor %}
-            {% elif command.type.UserIdXrefCommand %}{% for userid in web.userids -%}{{userid}}{%- endfor %}
-            {% endif%}
-        {%- endfor %}
+{% for chunk in web -%}
+    {% for command in chunk -%}
+        {% if command.type.TextCommand %}{{text(command)}}
+        {% elif command.type.CodeCommand %}{{code(command)}}
+        {% elif command.type.ReferenceCommand %}{{ref(command)}}
+        {% elif command.type.FileXrefCommand %}{% for file in web.files -%}{{file.name}} {{ref(file.def)}}{%- endfor %}
+        {% elif command.type.MacroXrefCommand %}{% for macro in web.macros -%}{{macro.full_name}} {{ref_list(macro.def)}}{%- endfor %}
+        {% elif command.type.UserIdXrefCommand %}{% for userid in web.userids -%}{{userid}} {{ref(userid.def)}} {{ref_list(macro.ref)}}{%- endfor %}
+        {% endif%}
     {%- endfor %}
+{%- endfor %}
 ```
 
-The idea is that the various `{{text(command)}}`, `{{code(command)}}`, and `{{ref(command)}}` constructs are Jinja macros.
+The various `{{text(command)}}`, `{{code(command)}}`, and `{{ref(command)}}` constructs are macros
+that are provided by the tool, and can be modified by the user.
 
 ```
 {% macro text(command) -%}
@@ -56,5 +58,7 @@ The idea is that the various `{{text(command)}}`, `{{code(command)}}`, and `{{re
 {% macro ref(command) -%}
 -> `{{command.id}}`_
 {%- endmacro %}
-
+{% macro ref_list(command) -%}
+{% for r in command.ref_list -%}{{ref(r)}}{%- endfor %}
+{%- endmacro %}
 ```
