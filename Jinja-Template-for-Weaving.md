@@ -24,7 +24,7 @@ Within each chunk are a series of commands.
 
   - UserIdXrefCommand class for a user identifier cross-reference. The `@u` command.
 
-The outline of weaving is always this nested set of `{% for %}` statements.
+The outline of weaving is always this nested set of `{% for %}` and `{% if %}` statements.
 
 ```
 {% for chunk in web -%}
