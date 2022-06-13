@@ -1,17 +1,16 @@
-Currently, this is Python 2.+ with a ``from __future__ import print_function`` and explicit references to ``object`` in class definitions. That's got to change. And there are some other immediately bothersome problems.
+From version 3.1 -- using Python 3.10 -- we have a number of items on a candidate TODO list.
 
-Initial Changes
-===============
+Use JINJA Templates
+===================
 
-A few things should be done immediately.
+As a first step away from the ``string.Template()`` complexity, we can switch to Jinja2.
+This actually simplifies a number of things.
 
-1. Add a section to create ``.nojekyll`` and ``index.html`` pages. It's part of "Additional Files" section. The tangler can create these and GitHub *should* honor them. See issue #1. 
+First. We move the configuration of templates out of the code entirely.
 
-2. Correct all code blocks to be purely Python 3. Also. Replace my old idiosyncratic spacing with proper black-style spacing so the resulting ``.py`` files have a respectable pylint score.
+Second. We can then restructure a great deal of the Weaving to use Jinja ``{%for%}...{%endfor%}`` blocks. This simplifies the weaver, and makes it easier to change the RST look-and-feel.
 
-3. Correct the various locations the version number is placed to clearly say "3.1" everywhere. Note that this kind of  substitution doesn't work out will with ``@d version @{3.1@}`` and ``@<version@>`` because there's a bias toward "code block" and the resulting overheads when weaving.  A improvement is to put a ``version`` or ``release`` variable into the global context so ``@{version@}`` or ``@{release@}`` works.
-
-Replacing The Markup In The Code
+Defining Markup In The .w File
 ================================
 
 One idea is to create some kind of "use this around code blocks" and "use this around code references" definitions. These would eliminate the markup-specific subclasses of Tangle and Weave. It would eliminate markup detection, also.
@@ -22,16 +21,18 @@ When authoring in HTML, for example, we might include the following definitions.
 
 ::
 
-    @d _code @{<a name="_chunk_id"></a><pre>\n_chunk\n</pre>@}
+    @d _code @{<a name="_chunk_id"></a><pre>\n{{c.body}}\n</pre>@}
 
 And
 
 ::
 
-    @d _reference @{<a href="_chunk_id">_chunk_name</a>@}
+    @d _reference @{<a href="_chunk_id">{{c.name}}</a>@}
 
-The names ``_code`` and ``_reference`` are reserved chunk names. They're part of a "meta" chunk collection.
-Within the meta chunks, the  ``_chunk_id``, ``_chunk_name``, and ``_chunk`` items have the chunk's internal ID and the chunk's name, and the body of the chunk. 
+The chunk names, ``_code`` and ``_reference`` are pre-defined. They're the specific markup to use.
+
+The names ``c.body`` and ``c.name`` are attributes of chunks. 
+Attributes include the chunk's internal ID and the chunk's name, and the body of the chunk. 
 
 The ``@f``, ``@m`` and ``@r``, similarly, would benefit from some kind of markup definition in the source file, freeing the pywebtool from knowing *anything* about the target markup language.
 
