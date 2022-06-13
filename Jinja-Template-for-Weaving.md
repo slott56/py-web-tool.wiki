@@ -1,0 +1,60 @@
+The essence of weaving seems to be rendering the following kinds of chunks
+
+- Chunk base class for anonymous chunks of the file
+
+- NamedChunk class for defined names, created with `@d name`
+
+- OutputChunk class for output files, created with `@o file`
+
+- NamedDocumentChunk class `@d name @[...@]`. A special case of a named chunk. It's only woven when referenced; the definition is silenced. This lets us defined repeated words, phrases or values. They're never tangled into code.
+
+Within each chunk are a series of commands.
+
+- TextCommand class to contain a document text block. Woven without change.
+
+- CodeCommand class to contain a program source code block. Woven with quoting for symbols that might mess up the publication chain.
+
+- ReferenceCommand class for chunk references. A reference to a @d block of code or a @d block of documentation.
+
+- XrefCommand superclass for the cross-reference summary commands. 
+
+  - FileXrefCommand class for an output file cross-reference. The @f command.
+
+  - MacroXrefCommand class for a named chunk cross-reference. The @m command.
+
+  - UserIdXrefCommand class for a user identifier cross-reference. The @u command.
+
+
+```
+    {% for chunk in web -%}
+        {% for command in chunk -%}
+            {% if command.type.TextCommand %}{{text(command)}}
+            {% elif command.type.CodeCommand %}{{code(command)}}
+            {% elif command.type.ReferenceCommand %}{{ref(command)}}
+            {% elif command.type.FileXrefCommand %}{% for file in web.files -%}{{file}}{%- endfor %}
+            {% elif command.type.MacroXrefCommand %}{% for macro in web.macros -%}{{macro}}{%- endfor %}
+            {% elif command.type.UserIdXrefCommand %}{% for userid in web.userids -%}{{userid}}{%- endfor %}
+            {% endif%}
+        {%- endfor %}
+    {%- endfor %}
+```
+
+The idea is that the various `{{text(command)}}`, `{{code(command)}}`, and `{{ref(command)}}` constructs are Jinja macros.
+
+```
+{% macro text(command) -%}
+{{command.text}}
+{%- endmacro %}
+{% macro code(command) -%}
+..  parsed-literal::
+
+    {% for line in command.lines -%}
+    {{line | quote_rules}}
+    {% endfor %}
+
+{%- endmacro %}
+{% macro ref(command) -%}
+-> `{{command.id}}`_
+{%- endmacro %}
+
+```
