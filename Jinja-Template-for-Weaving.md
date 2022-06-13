@@ -14,7 +14,7 @@ Within each chunk are a series of commands.
 
 - CodeCommand class to contain a program source code block. Woven with quoting for symbols that might mess up the publication chain.
 
-- ReferenceCommand class for chunk references. A reference to a @d block of code or a @d block of documentation.
+- ReferenceCommand class for chunk references. A reference to a @d block of code or a `@d` block of documentation.
 
 - XrefCommand superclass for the cross-reference summary commands. 
 
@@ -24,7 +24,7 @@ Within each chunk are a series of commands.
 
   - UserIdXrefCommand class for a user identifier cross-reference. The `@u` command.
 
-The outline of weaving is always this nested set of loops.
+The outline of weaving is always this nested set of `{% for %}` statements.
 
 ```
 {% for chunk in web -%}
