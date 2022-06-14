@@ -28,7 +28,7 @@ Within each `Chunk` are a series of commands of the following classes:
 
 Note that any kind of `Chunk` can have a `@<...@>` `ReferenceCommand` reference in it. There are two cases:
 
-- A `@[...@]` definition is expanded in-line. This can be recursive. Ideally, it's done in advance. Loops are -- of course -- invalid.
+- A `@[...@]` definition is expanded in-line. This can be recursive. Ideally, it's done in advance. Loops -- of course -- are invalid.
 - A `@{...@}` definition gets a hyperlink reference.
 
 The outline of weaving is always this nested set of `{% for %}` and `{% if %}` statements.
