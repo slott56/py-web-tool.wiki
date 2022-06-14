@@ -2,21 +2,21 @@ The essence of weaving seems to be rendering the following kinds of chunks
 
 - Chunk base class for anonymous chunks of the file
 
-- NamedChunk class for defined names, created with `@d name`
+- NamedChunk class for defined names, created with `@d name @{...@}`
 
-- OutputChunk class for output files, created with `@o file`
+- OutputChunk class for output files, created with `@o file @{...@}`
 
-- NamedDocumentChunk class `@d name @[...@]`. A special case of a named chunk. It's only woven when referenced; the definition is silenced. This lets us defined repeated words, phrases or values. They're never tangled into code.
+- NamedDocumentChunk class `@d name @[...@]`. A special case of a named chunk. It's only woven when referenced; the definition is silenced. This lets us defined repeated words, phrases or values. They're never tangled into code, and are expanded in-place when weaving.
 
-Note that a document has `@<...@>` references in it, which must be resolved and "threaded" in place with a recursive resolution scheme. Note that loops are explicitly checked for when doing this.
+These define the various "major commands", `@d name @{...@}`, `@o name @{...@}`, and anonymous text.
 
-Within each chunk are a series of commands of the following classes:
+Within each `Chunk` are a series of commands of the following classes:
 
 - TextCommand class to contain a document text block. Woven without change.
 
 - CodeCommand class to contain a program source code block. Woven with quoting for symbols that might mess up the publication chain.
 
-- ReferenceCommand class for chunk references. A `@<name@>` reference to a `@d name @{...@}` block of code or a `@d name @[...@]` block of documentation. Option 1 is to expand these prior to weaving. Option 2 is to use a property for the value which expands at weaving time.
+- ReferenceCommand class for chunk references. A `@<name@>` reference to a `@d name @{...@}` block of code or a `@d name @[...@]` block of text. Option 1 is to expand these prior to weaving. Option 2 is to use a property for the value which expands at weaving time.
 
 - XrefCommand superclass for the cross-reference summary commands. 
 
@@ -26,6 +26,11 @@ Within each chunk are a series of commands of the following classes:
 
   - UserIdXrefCommand class for a user identifier cross-reference. The `@u` command.
 
+Note that any kind of `Chunk` can have a `@<...@>` `ReferenceCommand` reference in it. There are two cases:
+
+- A `@[...@]` definition is expanded in-line. This can be recursive. Ideally, it's done in advance. Loops are -- of course -- invalid.
+- A `@{...@}` definition gets a hyperlink reference.
+
 The outline of weaving is always this nested set of `{% for %}` and `{% if %}` statements.
 
 ```
@@ -34,28 +39,19 @@ The outline of weaving is always this nested set of `{% for %}` and `{% if %}` s
         {%- if command.type.TextCommand %}{{text(command)}}
         {%- elif command.type.CodeCommand %}{{code(command)}}
         {%- elif command.type.ReferenceCommand %}{{ref(command)}}
-        {%- elif command.type.FileXrefCommand %}{% for file in web.files -%}
-:{{file.name}}:
-    {{ref(file.seq)}}
-{%- endfor %}
-        {%- elif command.type.MacroXrefCommand %}{% for macro in web.macros -%}
-:{{macro.full_name}}:
-    {{ref_list(macro.seq_list)}}
-{%- endfor %}
-        {%- elif command.type.UserIdXrefCommand %}{% for userid in web.userids -%}
-:{{userid.userid}} {{ref(userid.seq)}}:
-    {{ref_list(userid.used_list)}}
-{%- endfor %}
+        {%- elif command.type.FileXrefCommand %}{{file_xref(command)}}
+        {%- elif command.type.MacroXrefCommand %}{{macro_xref(command)}}
+        {%- elif command.type.UserIdXrefCommand %}{{userid_xref(command)}}
         {% endif -%}
     {%- endfor %}
 {%- endfor %}
 ```
 
-The various `{{text(command)}}`, `{{code(command)}}`, and `{{ref(command)}}` constructs are macros
+The various `{{text(command)}}`, `{{code(command)}}`, and `{{ref(command)}}`, etc., constructs are macros
 that are provided by the tool, and can be modified by the user.
 
 ```
-{% macro text(command) -%}
+{%- macro text(command) -%}
 {{command.text}}
 {%- endmacro -%}
 {% macro code(command) -%}
@@ -68,6 +64,24 @@ that are provided by the tool, and can be modified by the user.
     {% endfor %}
 
 {% endmacro -%}
+{% macro file_xref(command) -%}
+{% for file in web.files -%}
+:{{file.name}}:
+    {{ref(file.seq)}}
+{%- endfor %}
+{%- endmacro -%}
+{% macro macro_xref(command) -%}
+{% for macro in web.macros -%}
+:{{macro.full_name}}:
+    {{ref_list(macro.seq_list)}}
+{%- endfor %}
+{%- endmacro -%}
+{% macro userid_xref(command) -%}
+{% for userid in web.userids -%}
+:{{userid.userid}} {{ref(userid.seq)}}:
+    {{ref_list(userid.used_list)}}
+{%- endfor %}
+{%- endmacro -%}
 {% macro ref(id) -%}
 →\ `{{id}}`_
 {%- endmacro -%}
