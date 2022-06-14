@@ -33,3 +33,18 @@ The use of JSON as an intermediate step is optional but conforms to the standard
 
 .. _filters: https://lee-phillips.org/panflute-gnuplot/
 .. _workflow: https://pages.charlesreid1.com/how-do-i-pandoc/filtering_custom/
+
+Notes
+=====
+
+The ``Chunk`` of a file -- the big blocks of markup outside ``@d name @{...@}`` and ``@o name @{...@}`` would have to be parsed to create the required Pandoc AST.
+
+This would mean the following;
+
+1. Accumulating the text for a ``Chunk`` text. 
+
+2. Replace ``@<name@>`` with either hyperlinks (for ``@d name @{...@}``) or an inline expansion (for ``@d name @[...@]``).
+
+3. Then -- given the user's definition of their input markup -- parse the text to create a Pandoc AST for the text block.
+
+Once this was completed, the ability to encode the Pandoc AST into another markup language would be beneficial. 
