@@ -27,15 +27,24 @@ Within each chunk are a series of commands.
 The outline of weaving is always this nested set of `{% for %}` and `{% if %}` statements.
 
 ```
-{% for chunk in web -%}
+{% for chunk in web.chunks -%}
     {% for command in chunk -%}
-        {% if command.type.TextCommand %}{{text(command)}}
-        {% elif command.type.CodeCommand %}{{code(command)}}
-        {% elif command.type.ReferenceCommand %}{{ref(command)}}
-        {% elif command.type.FileXrefCommand %}{% for file in web.files -%}{{file.name}} {{ref(file.def)}}{%- endfor %}
-        {% elif command.type.MacroXrefCommand %}{% for macro in web.macros -%}{{macro.full_name}} {{ref_list(macro.def)}}{%- endfor %}
-        {% elif command.type.UserIdXrefCommand %}{% for userid in web.userids -%}{{userid}} {{ref(userid.def)}} {{ref_list(macro.ref)}}{%- endfor %}
-        {% endif%}
+        {%- if command.type.TextCommand %}{{text(command)}}
+        {%- elif command.type.CodeCommand %}{{code(command)}}
+        {%- elif command.type.ReferenceCommand %}{{ref(command)}}
+        {%- elif command.type.FileXrefCommand %}{% for file in web.files -%}
+:{{file.name}}:
+    {{ref(file.seq)}}
+{%- endfor %}
+        {%- elif command.type.MacroXrefCommand %}{% for macro in web.macros -%}
+:{{macro.full_name}}:
+    {{ref_list(macro.seq_list)}}
+{%- endfor %}
+        {%- elif command.type.UserIdXrefCommand %}{% for userid in web.userids -%}
+:{{userid.userid}} {{ref(userid.seq)}}:
+    {{ref_list(userid.used_list)}}
+{%- endfor %}
+        {% endif -%}
     {%- endfor %}
 {%- endfor %}
 ```
@@ -46,19 +55,21 @@ that are provided by the tool, and can be modified by the user.
 ```
 {% macro text(command) -%}
 {{command.text}}
-{%- endmacro %}
+{%- endmacro -%}
 {% macro code(command) -%}
+..  _`{{command.seq}}`::
+..  rubric:: {{command.name}} ({{command.seq}}) =
 ..  parsed-literal::
 
-    {% for line in command.lines -%}
+    {% for line in command.lines.splitlines() -%}
     {{line | quote_rules}}
     {% endfor %}
 
-{%- endmacro %}
-{% macro ref(command) -%}
--> `{{command.id}}`_
-{%- endmacro %}
-{% macro ref_list(command) -%}
-{% for r in command.ref_list -%}{{ref(r)}}{%- endfor %}
-{%- endmacro %}
+{% endmacro -%}
+{% macro ref(id) -%}
+→\ `{{id}}`_
+{%- endmacro -%}
+{% macro ref_list(refs) -%}
+{% for r in refs -%}{{ref(r)}}{% if loop.last %}{% else %}, {% endif %}{%- endfor %}
+{%- endmacro -%}
 ```
