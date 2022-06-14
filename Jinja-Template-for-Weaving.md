@@ -31,7 +31,8 @@ Note that any kind of `Chunk` can have a `@<...@>` `ReferenceCommand` reference 
 - A `@[...@]` definition is expanded in-line. This can be recursive. Ideally, it's done in advance. Loops -- of course -- are invalid.
 - A `@{...@}` definition gets a hyperlink reference.
 
-The outline of weaving is always this nested set of `{% for %}` and `{% if %}` statements.
+The outline of weaving is (in part) a nested set of `{% for %}` and `{% if %}` statements.
+There are -- of course -- unique features to each tier of this.
 
 ```
 {% for chunk in web.chunks -%}
