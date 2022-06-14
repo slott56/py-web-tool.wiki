@@ -10,4 +10,4 @@ The idea of "any markup language" is implemented through a series of subclasses 
 
 The `Jinja Template for Weaving <Jinja-Template-for-Weaving>`_ page describes an approach to weaving which eliminates all markup from the application, pushing it into configurable Jinja macro definitions.
 
-The `Replacing Markup specific Weaving with Pandoc<Replacing-Markup-specific-Weaving-with-Pandoc>`_ page is an vision of weaving that builds a markup-independent AST. This would be in a serialized form that Pandoc could the emit without the complexity of parsing RST or some other intermediate markup. 
+The `Replacing Markup specific Weaving with Pandoc <Replacing-Markup-specific-Weaving-with-Pandoc>`_ page is an vision of weaving that builds a markup-independent AST. This would be in a serialized form that Pandoc could the emit without the complexity of parsing RST or some other intermediate markup. 
