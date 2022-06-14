@@ -8,13 +8,15 @@ The essence of weaving seems to be rendering the following kinds of chunks
 
 - NamedDocumentChunk class `@d name @[...@]`. A special case of a named chunk. It's only woven when referenced; the definition is silenced. This lets us defined repeated words, phrases or values. They're never tangled into code.
 
-Within each chunk are a series of commands.
+Note that a document has `@<...@>` references in it, which must be resolved and "threaded" in place with a recursive resolution scheme. Note that loops are explicitly checked for when doing this.
+
+Within each chunk are a series of commands of the following classes:
 
 - TextCommand class to contain a document text block. Woven without change.
 
 - CodeCommand class to contain a program source code block. Woven with quoting for symbols that might mess up the publication chain.
 
-- ReferenceCommand class for chunk references. A reference to a @d block of code or a `@d` block of documentation.
+- ReferenceCommand class for chunk references. A `@<name@>` reference to a `@d name @{...@}` block of code or a `@d name @[...@]` block of documentation. Option 1 is to expand these prior to weaving. Option 2 is to use a property for the value which expands at weaving time.
 
 - XrefCommand superclass for the cross-reference summary commands. 
 
