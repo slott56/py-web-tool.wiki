@@ -32,7 +32,7 @@ Note that any kind of `Chunk` can have a `@<...@>` `ReferenceCommand` reference 
 - A `@{...@}` definition gets a hyperlink reference.
 
 The outline of weaving is (in part) a nested set of `{% for %}` and `{% if %}` statements.
-There are -- of course -- unique features to each tier of this.
+For the Named Chunks and Output Chunks, we insert a `begin_code(chunk)` and `code_end(chunk)` to provide the wrapper around a code example. 
 
 ```
     {% for chunk in web.chunks -%}
