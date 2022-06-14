@@ -35,17 +35,19 @@ The outline of weaving is (in part) a nested set of `{% for %}` and `{% if %}` s
 There are -- of course -- unique features to each tier of this.
 
 ```
-{% for chunk in web.chunks -%}
-    {% for command in chunk -%}
-        {%- if command.type.TextCommand %}{{text(command)}}
-        {%- elif command.type.CodeCommand %}{{code(command)}}
-        {%- elif command.type.ReferenceCommand %}{{ref(command)}}
-        {%- elif command.type.FileXrefCommand %}{{file_xref(command)}}
-        {%- elif command.type.MacroXrefCommand %}{{macro_xref(command)}}
-        {%- elif command.type.UserIdXrefCommand %}{{userid_xref(command)}}
-        {% endif -%}
+    {% for chunk in web.chunks -%}
+        {%- if chunk.typeid.OutputChunk or chunk.typeid.NamedChunk -%}{{begin_code(chunk)}}{%- endif -%}
+        {% for command in chunk.commands -%}
+            {%- if command.typeid.TextCommand %}{{text(command)}}
+            {%- elif command.typeid.CodeCommand %}{{code(command)}}
+            {%- elif command.typeid.ReferenceCommand %}{{ref(command)}}
+            {%- elif command.typeid.FileXrefCommand %}{{file_xref(command)}}
+            {%- elif command.typeid.MacroXrefCommand %}{{macro_xref(command)}}
+            {%- elif command.typeid.UserIdXrefCommand %}{{userid_xref(command)}}
+            {% endif -%}
+        {%- endfor %}
+        {%- if chunk.typeid.OutputChunk or chunk.typeid.NamedChunk -%}{{end_code(chunk)}}{%- endif -%}
     {%- endfor %}
-{%- endfor %}
 ```
 
 The various `{{text(command)}}`, `{{code(command)}}`, and `{{ref(command)}}`, etc., constructs are macros
