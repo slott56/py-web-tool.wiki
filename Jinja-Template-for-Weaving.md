@@ -73,3 +73,25 @@ that are provided by the tool, and can be modified by the user.
 {% for r in refs -%}{{ref(r)}}{% if loop.last %}{% else %}, {% endif %}{%- endfor %}
 {%- endmacro -%}
 ```
+
+Here's a mock of the ``Web`` -> ``Chunk`` -> ``Command`` structure.
+
+```python
+web = SimpleNamespace(
+    chunks=[
+        [SimpleNamespace(type=SimpleNamespace(TextCommand=True), text="Title\n=====\n\n\n")],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(CodeCommand=True), lines='print("Hello, World!")\n', name="hw.py", seq=1)], # OutputChunk
+        [SimpleNamespace(type=SimpleNamespace(TextCommand=True), text="Conclusion...\n\nMore thoughts.\n\n")],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(TextCommand=True), text="Appendices\n==========\n\n")],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(TextCommand=True), text="Files\n-----\n\n")],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(FileXrefCommand=True))],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(TextCommand=True), text="\n\nMacros\n------\n\n")],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(MacroXrefCommand=True))],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(TextCommand=True), text="\n\nNames\n------\n\n")],  # Chunk
+        [SimpleNamespace(type=SimpleNamespace(UserIdXrefCommand=True))],  # Chunk
+    ],
+    files=[SimpleNamespace(name="hw.py", seq="1")],
+    macros=[SimpleNamespace(full_name="example code", seq_list=["2"])],
+    userids=[SimpleNamespace(userid="print", seq=["2"], used_list=["3", "4"])]
+)
+```
