@@ -1,30 +1,30 @@
 The essence of weaving seems to be rendering the following kinds of chunks
 
-- Chunk base class for anonymous chunks of the file
+- `Chunk` base class for anonymous chunks of the file
 
-- NamedChunk class for defined names, created with `@d name @{...@}`
+- `NamedChunk` class for defined names, created with `@d name @{...@}`
 
-- OutputChunk class for output files, created with `@o file @{...@}`
+- `OutputChunk` class for output files, created with `@o file @{...@}`
 
-- NamedDocumentChunk class `@d name @[...@]`. A special case of a named chunk. It's only woven when referenced; the definition is silenced. This lets us defined repeated words, phrases or values. They're never tangled into code, and are expanded in-place when weaving.
+- `NamedDocumentChunk` class `@d name @[...@]`. A special case of a named chunk. It's only woven when referenced; the definition is silenced. This lets us defined repeated words, phrases or values. They're never tangled into code, and are expanded in-place when weaving.
 
 These define the various "major commands", `@d name @{...@}`, `@o name @{...@}`, and anonymous text.
 
 Within each `Chunk` are a series of commands of the following classes:
 
-- TextCommand class to contain a document text block. Woven without change.
+- `TextCommand` class to contain a document text block. Woven without change.
 
-- CodeCommand class to contain a program source code block. Woven with quoting for symbols that might mess up the publication chain.
+- `CodeCommand` class to contain a program source code block. Woven with quoting for symbols that might mess up the publication chain.
 
-- ReferenceCommand class for chunk references. A `@<name@>` reference to a `@d name @{...@}` block of code or a `@d name @[...@]` block of text. Option 1 is to expand these prior to weaving. Option 2 is to use a property for the value which expands at weaving time.
+- `ReferenceCommand` class for chunk references. A `@<name@>` reference to a `@d name @{...@}` block of code or a `@d name @[...@]` block of text. Option 1 is to expand these prior to weaving. Option 2 is to use a property for the value which expands at weaving time.
 
-- XrefCommand superclass for the cross-reference summary commands. 
+- `XrefCommand` superclass for the cross-reference summary commands. 
 
-  - FileXrefCommand class for an output file cross-reference. The `@f` command.
+  - `FileXrefCommand` class for an output file cross-reference. The `@f` command.
 
-  - MacroXrefCommand class for a named chunk cross-reference. The `@m` command.
+  - `MacroXrefCommand` class for a named chunk cross-reference. The `@m` command.
 
-  - UserIdXrefCommand class for a user identifier cross-reference. The `@u` command.
+  - `UserIdXrefCommand` class for a user identifier cross-reference. The `@u` command.
 
 Note that any kind of `Chunk` can have a `@<...@>` `ReferenceCommand` reference in it. There are two cases:
 
