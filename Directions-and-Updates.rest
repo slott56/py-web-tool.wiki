@@ -8,6 +8,8 @@ In addition to the list that's in the source code, we have some more fundamental
 
 - Additionally, we need to handle "tangle-only" code that's not part of the final woven document. This is an "advanced" feature; while it's not *desirable* to create an incomplete woven document, it's sometimes necessary.
 
+Currently, there are three completing design choices: `Use JINJA Templates`_, `Defining Markup In The .w File`_ and `Eliminating the Markup Entirely`_ 
+
 Use JINJA Templates
 ===================
 
@@ -47,10 +49,8 @@ The ``@f``, ``@m`` and ``@r``, similarly, would benefit from some kind of markup
 Eliminating the Markup Entirely
 ===============================
 
-Using something like the Pandoc (or RST_) Abstract Syntax Tree can eliminate markup. The idea here is to create the AST and then emit specific markup from the AST using Pandoc. 
+Using something like the Pandoc (or RST_) Abstract Syntax Tree can eliminate markup. The idea here is to create the AST and then emit specific markup from the AST using Pandoc.  See Issue #4 for the genesis of this idea. 
 
-This has the advantage of utterly divorcing all PyWeb processing any specific markup language. It requires a reference to the Pandoc AST as part fo the `requirements.txt` and `setup.py`. 
-
-See Issue #4 for the genesis of this idea.
+This may not be practical, however. The source WEB file would still need to have some inline markup that's parsed to create the Pandoc AST.
 
 .. _RST: https://nim-lang.org/docs/rstast.html
