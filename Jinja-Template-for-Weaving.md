@@ -1,3 +1,5 @@
+Planned for https://github.com/slott56/py-web-tool/milestone/2
+
 The essence of weaving seems to be rendering the following kinds of chunks
 
 - `Chunk` base class for anonymous chunks of the file
