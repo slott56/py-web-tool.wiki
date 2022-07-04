@@ -10,8 +10,8 @@ In addition to the list that's in the source code, we have some more fundamental
 
 Currently, there are three completing design choices: `Use JINJA Templates`_, `Defining Markup In The .w File`_, and `Eliminating the Markup Entirely`_ 
 
-Use JINJA Templates
-===================
+[Completed] Use JINJA Templates
+===============================
 
 As a first step away from the ``string.Template()`` complexity, we can switch to Jinja2.
 This actually simplifies a number of things.
