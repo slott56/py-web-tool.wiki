@@ -8,7 +8,7 @@ In addition to the list that's in the source code, we have some more fundamental
 
 - Additionally, we need to handle "tangle-only" code that's not part of the final woven document. This is an "advanced" feature; while it's not *desirable* to create an incomplete woven document, it's sometimes necessary.
 
-Of the three completing design choices, `Use JINJA Templates <[Completed] Use JINJA Templates>`_, `Defining Markup In The .w File`_, and `Eliminating the Markup Entirely`_, the JINJA option was chosen and implemented.
+Of the three completing design choices, `Use JINJA Templates <#completed-use-jinja-templates>`_, `Defining Markup In The .w File`_, and `Eliminating the Markup Entirely`_, the JINJA option was chosen and implemented.
 
 Add PlantUML Support
 ====================
