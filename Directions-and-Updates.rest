@@ -10,15 +10,24 @@ In addition to the list that's in the source code, we have some more fundamental
 
 Currently, there are three completing design choices: `Use JINJA Templates`_, `Defining Markup In The .w File`_, and `Eliminating the Markup Entirely`_ 
 
+Add PlantUML Support
+====================
+
+This is a two-step operation. 
+
+1. Spin up a separate project with a modern docutils/plantuml integration.
+
+2. Import that into this project and rewrite the documents to include the PlantUML in-line, instead of in a separate `c4_diagrams.uml` file.
+
 [Completed] Use JINJA Templates
 ===============================
 
-As a first step away from the ``string.Template()`` complexity, we can switch to Jinja2.
+To step away from the complex ``string.Template()`` complexity, we can switch to Jinja2.
 This actually simplifies a number of things.
 
-First. We move the configuration of templates out of the code entirely.
+This lets us (eventually) move the configuration of templates out of the code entirely.
 
-Second. We can then restructure a great deal of the Weaving to use Jinja ``{%for%}...{%endfor%}`` blocks. This simplifies the weaver, and makes it easier to change the RST look-and-feel.
+First, however, we can then restructure a great deal of the Weaving to use Jinja ``{%- for -%}...{%- endfor -%}`` blocks. This should the weaver, and make it easier to change an RST look-and-feel, or other output-specific markup.
 
 Defining Markup In The .w File
 ================================
