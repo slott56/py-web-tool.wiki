@@ -1,5 +1,11 @@
 This is tangential -- at best.
 
+There are fundamental choices.
+
+1. Create something better than the existing ``uml-plantUml`` integration
+
+2. Use Sphinx, which offers it.  Since this effort pre-dates sphinx, the idea of standing alone (relying only on docutils) is appealing. However, Sphinx seems like it might be a much cleaner approach, with lots and lots of options and styling.
+
 See https://plantuml.com/docutils
 
 The idea is to add a directive to wrap the PlantUML. This is handled by a docutils extension.
