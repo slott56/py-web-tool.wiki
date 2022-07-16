@@ -20,7 +20,7 @@ Add Tangle-Only Output
 
 These are ``@d -xw name @{ something @}`` sections.
 
-These are referenced by a `@<name@>` 
+These are referenced by a ``@<name@>`` construct.
 
 - a ``Tangler`` processes them normally.
 
