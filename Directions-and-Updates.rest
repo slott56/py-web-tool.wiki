@@ -1,14 +1,19 @@
 For version 3.2 we have a number of items on a candidate TODO list. 
 
-In addition to the list that's in the source code, we have some more fundamental changes. Specifically, we need to support a wider variety of markup.
+In addition to the list that's in the source code, we have some more fundamental changes. 
+
+
+1. We need to support a wider variety of markup.
 
 - Generally, we need to avoid having markup in the code.
 
 - More specifically, we need to handle a wider variety of LaTeX options.
 
-- Additionally, we need to handle "tangle-only" code that's not part of the final woven document. This is an "advanced" feature; while it's not *desirable* to create an incomplete woven document, it's sometimes necessary.
-
 Of the three completing design choices, `Use JINJA Templates <#completed-use-jinja-templates>`_, `Defining Markup In The .w File`_, and `Eliminating the Markup Entirely`_. the JINJA option was chosen and implemented.
+
+2. We need to handle "tangle-only" code that's not part of the final woven document. This is an "advanced" feature; while it's not *desirable* to create an incomplete woven document, it's sometimes necessary.
+
+3. We need to handle PlantUML diagrams.
 
 Add Tangle-Only Output
 ======================
