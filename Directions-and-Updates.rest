@@ -33,9 +33,11 @@ See `Add plantuml support for RST <Add-plantuml-support-for-RST>`_ for details.
 
 This is a two-step operation. 
 
-1. Spin up a separate project with a modern docutils/plantuml integration.
+1. Decide on docutils/plantuml integration: either a separate project, or use Sphinx.
 
 2. Import that into this project and rewrite the documents to include the PlantUML in-line, instead of in a separate ``c4_diagrams.uml`` file.
+
+Using Sphinx has numerous advantages over "bare" docutils. 
 
 [Completed] Use JINJA Templates
 ===============================
