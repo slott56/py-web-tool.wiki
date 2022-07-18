@@ -1,4 +1,5 @@
-The core feature requires only a ``@h hidden.py @{ ... @}`` ``HiddenOutputChunk``.  
+The core feature requires a new major command ``@h``.
+It's similar to ``@o``. It looks like this: ``@h hidden.py @{ ... @}`` ``HiddenOutputChunk``.  
 This is not shown in the woven output, because only ``chunk.type_is('OutputChunk') or chunk.type_is('NamedChunk')`` are
 shown.
     
