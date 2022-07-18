@@ -1,5 +1,5 @@
 The core feature requires only a ``@h hidden.py @{ ... @}`` ``HiddenOutputChunk``.  
-This is not shown in the woven output, because only chunk.type_is('OutputChunk') or chunk.type_is('NamedChunk') are
+This is not shown in the woven output, because only ``chunk.type_is('OutputChunk') or chunk.type_is('NamedChunk')`` are
 shown.
     
 Another choice is to have ``@o -noweave hidden.py @{ ... @}`` creates a ``HiddenOutputChunk`` in the
