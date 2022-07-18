@@ -1,0 +1,69 @@
+The core feature requires only a ``@h hidden.py @{ ... @}`` ``HiddenOutputChunk``.  
+This is not shown in the woven output, because only chunk.type_is('OutputChunk') or chunk.type_is('NamedChunk') are
+shown.
+    
+Another choice is to have ``@o -noweave hidden.py @{ ... @}`` creates a ``HiddenOutputChunk`` in the
+``WebReader`` parser. This is a little unpleasant becaues it seems better to have a one-to-one mapping
+bewtween syntax, ``@@h``, and a ``HiddenOutputChunk`` class. 
+
+This an alternative: ``@o -noweave hidden.py @{ ... @}`` ``OutputChunk`` with an option to avoid weaving.
+This would clutter the weaver output
+with extra ``{% if %}`` conditions. 
+    
+Additionally, the following could be permitted, but doesn't seem needed.
+    
+-   A ``@d -noweave hidden @{ ... @}`` creates a ``HiddenNamedChunk``. This is a named chunk, but is not shown
+        in the woven output.
+    
+-   This also means a ``@@<hidden@@>`` ReferenceCommand with a reference to a hidden chunk would have the following behaviors:
+
+    - a ``Tangler`` processes them normally.
+
+    - a ``Weaver`` finds the referenced Chunk, sees it's a "-xw" to exclude weaving, and ignores it.
+    
+This means a book with hidden test cases will look like this.
+     
+..  parsed-literal::
+    
+    Example 1 explanation.        
+
+    @@d example1 @@{
+    Some code from the main text.
+    @@}
+        
+    @@d example2 @@{
+    >>> A REPL line in the main text,
+    and the response.
+    @@}
+       
+    End.
+        
+    % What follows is *not* woven.
+    % This extracted to create example files and test cases.
+        
+    @@o -noweave examples.py @@{
+    """
+    Book. Chapter. Section.
+    """
+    @@<example1@@>
+    @@}
+        
+    @@o -noweave test_examples.py @@{
+    """
+    Book. Chapter. Section.
+    """
+    import examples
+                
+    def test_example1() -> None:
+        assert etc.
+        
+    REPL_test_example2 = """
+    @@<example2@@>
+    """
+
+    __test__ = {n: v for n, v in globals().items() if n.startswith("REPL_")}
+    @@}
+        
+The output files can be run through **black** prior to publication
+to clean them.
+
