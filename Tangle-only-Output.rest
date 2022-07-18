@@ -7,14 +7,13 @@ Another choice is to have ``@o -noweave hidden.py @{ ... @}`` creates a ``Hidden
 ``WebReader`` parser. This is a little unpleasant becaues it seems better to have a one-to-one mapping
 bewtween syntax, ``@@h``, and a ``HiddenOutputChunk`` class. 
 
-This an alternative: ``@o -noweave hidden.py @{ ... @}`` ``OutputChunk`` with an option to avoid weaving.
+This an alternative: ``@o -noweave hidden.py @{ ... @}`` creates an ``OutputChunk`` with an option to avoid weaving.
 This would clutter the weaver output
 with extra ``{% if %}`` conditions. 
     
 Additionally, the following could be permitted, but doesn't seem needed.
     
--   A ``@d -noweave hidden @{ ... @}`` creates a ``HiddenNamedChunk``. This is a named chunk, but is not shown
-        in the woven output.
+-   A ``@d -noweave hidden @{ ... @}`` creates a ``HiddenNamedChunk``. This is a named chunk, but is not shown in the woven output.
     
 -   This also means a ``@@<hidden@@>`` ReferenceCommand with a reference to a hidden chunk would have the following behaviors:
 
