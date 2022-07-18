@@ -19,7 +19,7 @@ Additionally, the following could be permitted, but doesn't seem needed.
 
     - a ``Tangler`` processes them normally.
 
-    - a ``Weaver`` finds the referenced Chunk, sees it's a "-xw" ir "-noweave" to exclude weaving, and ignores it.
+    - a ``Weaver`` finds the referenced Chunk, sees it's a "-xw" or "-noweave" to exclude weaving, and ignores it.
     
 This means a book with hidden test cases will look like this.
      
