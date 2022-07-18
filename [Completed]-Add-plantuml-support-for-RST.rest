@@ -1,5 +1,3 @@
-This is tangential -- at best.
-
 There are fundamental choices.
 
 1. Create something better than the existing ``uml-plantUml`` integration
@@ -8,7 +6,7 @@ There are fundamental choices.
 
 See https://plantuml.com/docutils
 
-The idea is to add a directive to wrap the PlantUML. This is handled by a docutils extension.
+The idea is to add a directive to wrap the PlantUML. This must be handled by a docutils extension.
 There arw two ways to package this:
 
 - As a module that's incorporated as needed. See https://gist.github.com/mastbaum/2655700 for the template for this kind of module.
@@ -23,6 +21,11 @@ Fr LaTeX, see https://plantuml.com/latex. It's an addition to the tool chain, in
 
 Approach
 ========
+
+Use Sphinx and the PlantUML add-on.
+
+Discarded Approach
+==================
 
 This is a separate project. New github repo, etc.
 
