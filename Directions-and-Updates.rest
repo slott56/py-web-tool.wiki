@@ -30,8 +30,8 @@ has three things:
 
 This is slightly different from the original use case of *all the code* being present in the documentation.
 
-Add PlantUML Support
-====================
+[Completed] Add PlantUML Support
+=================================
 
 See `Add plantuml support for RST <Add-plantuml-support-for-RST>`_ for details.
 
