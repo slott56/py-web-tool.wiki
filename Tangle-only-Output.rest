@@ -8,7 +8,7 @@ This would clutter the weaver output
 with extra ``{% if %}`` conditions. 
 
 It seems better to have a one-to-one mapping
-bewtween syntax, ``@@h``, and a ``HiddenOutputChunk`` class. This avoids the implied `if` statement for the `@o -noweave` alternative.
+bewtween syntax, ``@@h``, and a ``HiddenOutputChunk`` class. This avoids the implied ``if`` statement for the ``@o -noweave`` alternative.
     
 Additionally, the following could be permitted, but doesn't seem needed.
     
