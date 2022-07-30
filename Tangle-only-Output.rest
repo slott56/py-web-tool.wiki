@@ -28,8 +28,10 @@ This means a book with hidden test cases will look like this.
        
     End.
         
-    % What follows is *not* woven.
-    % This extracted to create example files and test cases.
+    <!-- 
+    What follows is *not* woven.
+    This extracted to create example files and test cases.
+    -->
         
     @h examples.py @{
     """
