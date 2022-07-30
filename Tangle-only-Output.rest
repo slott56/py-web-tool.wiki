@@ -2,14 +2,13 @@ The core feature requires a new major command ``@h``.
 It's similar to ``@o``. It looks like this: ``@h hidden.py @{ ... @}`` ``HiddenOutputChunk``.  
 This is not shown in the woven output, because only ``chunk.type_is('OutputChunk') or chunk.type_is('NamedChunk')`` are
 shown.
-    
-Another choice is to have ``@o -noweave hidden.py @{ ... @}`` creates a ``HiddenOutputChunk`` in the
-``WebReader`` parser. This is a little unpleasant becaues it seems better to have a one-to-one mapping
-bewtween syntax, ``@@h``, and a ``HiddenOutputChunk`` class. 
-
+   
 This an alternative: ``@o -noweave hidden.py @{ ... @}`` creates an ``OutputChunk`` with an option to avoid weaving.
 This would clutter the weaver output
 with extra ``{% if %}`` conditions. 
+
+It seems better to have a one-to-one mapping
+bewtween syntax, ``@@h``, and a ``HiddenOutputChunk`` class. This avoids the implied `if` statement for the `@o -noweave` alternative.
     
 Additionally, the following could be permitted, but doesn't seem needed.
     
