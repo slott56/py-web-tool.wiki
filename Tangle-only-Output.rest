@@ -10,15 +10,6 @@ with extra ``{% if %}`` conditions.
 It seems better to have a one-to-one mapping
 bewtween syntax, ``@@h``, and a ``HiddenOutputChunk`` class. This avoids the implied ``if`` statement for the ``@o -noweave`` alternative.
     
-Additionally, the following could be permitted, but doesn't seem needed.
-    
--   A ``@d -noweave hidden @{ ... @}`` creates a ``HiddenNamedChunk``. This is a named chunk, but is not shown in the woven output.
-    
--   This also means a ``@@<hidden@@>`` ReferenceCommand with a reference to a hidden chunk would have the following behaviors:
-
-    - a ``Tangler`` processes them normally.
-
-    - a ``Weaver`` finds the referenced Chunk, sees it's a "-xw" or "-noweave" to exclude weaving, and ignores it.
     
 This means a book with hidden test cases will look like this.
      
@@ -26,28 +17,28 @@ This means a book with hidden test cases will look like this.
     
     Example 1 explanation.        
 
-    @@d example1 @@{
+    @d example1 @{
     Some code from the main text.
-    @@}
+    @}
         
-    @@d example2 @@{
+    @d example2 @{
     >>> A REPL line in the main text,
     and the response.
-    @@}
+    @}
        
     End.
         
     % What follows is *not* woven.
     % This extracted to create example files and test cases.
         
-    @@o -noweave examples.py @@{
+    @h examples.py @{
     """
     Book. Chapter. Section.
     """
-    @@<example1@@>
-    @@}
+    @<example1@>
+    @}
         
-    @@o -noweave test_examples.py @@{
+    @h test_examples.py @{
     """
     Book. Chapter. Section.
     """
@@ -57,12 +48,23 @@ This means a book with hidden test cases will look like this.
         assert etc.
         
     REPL_test_example2 = """
-    @@<example2@@>
+    @<example2@>
     """
 
     __test__ = {n: v for n, v in globals().items() if n.startswith("REPL_")}
-    @@}
+    @}
         
-The output files can be run through **black** prior to publication
+The tangled output files can be run through **black** prior to publication
 to clean them.
+
+Additionally, the following could be permitted, but doesn't seem needed.
+    
+-   A ``@d -noweave hidden @{ ... @}`` creates a ``HiddenNamedChunk``. This is a named chunk, but is not shown in the woven output.
+    
+-   This also means a ``@@<hidden@@>`` ReferenceCommand with a reference to a hidden chunk would have the following behaviors:
+
+    - a ``Tangler`` processes them normally.
+
+    - a ``Weaver`` finds the referenced Chunk, sees it's a "-xw" or "-noweave" to exclude weaving, and ignores it.
+
 
