@@ -2,18 +2,16 @@ For version 3.2 we have a number of items on a candidate TODO list.
 
 In addition to the list that's in the source code, we have some more fundamental changes. 
 
+1. Use Jinja for inserting line numbers into tangled chunks. There are comment-start and comment-end options in an ``@o`` command, but this is inconsistent with the Jinja templates, a ``-add '# {{chunk.position}}'`` should be used. Or maybe ``-add '/* {{chunk.position}} */'`` or whatever's appropriate for the tangled language. Or perhaps yet-another-macro definition could be provided.
 
-1. We need to support a wider variety of markup.
+2. Implement cross-references.
 
-- Generally, we need to avoid having markup in the code.
+3. Implement ``@h`` for "tangle-only" code; code not included in the woven document.
 
-- More specifically, we need to handle a wider variety of LaTeX options.
+4. Implement multiple ``begin_code()`` templates.  ``@d -console`` vs. ``@d -codeblock`` kind of thing for LaTeX.
 
-Of the three completing design choices, `Use JINJA Templates <#completed-use-jinja-templates>`_, `Defining Markup In The .w File`_, and `Eliminating the Markup Entirely`_. the JINJA option was chosen and implemented.
-
-2. We need to handle "tangle-only" code that's not part of the final woven document. This is an "advanced" feature; while it's not *desirable* to create an incomplete woven document, it's sometimes necessary.
-
-3. We need to handle PlantUML diagrams.
+We note that handling PlantUML diagrams gracefully is a matter of expanding the toolchain to do this. It has no impact on **PyWebTool**.
+This has been done in the internal documentation and seems to work out nicely.
 
 Add Tangle-Only Output
 ======================
