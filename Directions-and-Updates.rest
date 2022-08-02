@@ -68,14 +68,14 @@ Add Tangle-Only Output
 ======================
 
 See `Tangle-only Output <Tangle-only-Output>`_ for details. This creates "hidden" files where parts of them
-are exposed but the final ``@o file.py`` construction can be omitted. This is handy for books where an author
+are exposed but the final ``@o file.py`` construction is **not** woven. This is handy for books where an author
 has three things:
 
-- The main text with ordinary ``@d name @{code@}`` sections.
+- The main text with ordinary ``@d name @{code@}`` sections that are woven into the book.
 
-- A "code from the book" output file, with the ``@o examples.py @{ @<name@>, etc. @}`` not woven into the main text.
+- A "code from the book" output file, with the ``@h examples.py @{ @<name@>, etc. @}`` not actually woven into the main text.
 
-- A "test cases for the book's code" output file, with a ``@o test_examples.py @{ def test_ex1(): etc. @}`` not woven into the main text.
+- A "test cases for the book's code" output file, with a ``@h test_examples.py @{ def test_ex1(): etc. @}`` also not woven into the main text.
 
 This is slightly different from the original use case of *all the code* being present in the documentation.
 
