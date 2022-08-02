@@ -2,9 +2,9 @@ For version 3.2 we have a number of items on a candidate TODO list.
 
 In addition to the list that's in the source code, we have some more fundamental changes. 
 
-1. Use Jinja for inserting line numbers into tangled chunks. There are comment-start and comment-end options in an ``@o`` command, but this is inconsistent with the Jinja templates, a ``-add '# {{chunk.position}}'`` should be used. Or maybe ``-add '/* {{chunk.position}} */'`` or whatever's appropriate for the tangled language. Or perhaps yet-another-macro definition could be provided.
+1. Use Jinja for inserting line numbers into tangled chunks. 
 
-2. Implement cross-references.
+2. Implement cross-references. There are four choices, and we need a way to pick one of the choices.
 
 3. Implement ``@h`` for "tangle-only" code; code not included in the woven document.
 
@@ -12,6 +12,41 @@ In addition to the list that's in the source code, we have some more fundamental
 
 We note that handling PlantUML diagrams gracefully is a matter of expanding the toolchain to do this. It has no impact on **PyWebTool**.
 This has been done in the internal documentation and seems to work out nicely.
+
+Jinja for line numbers
+======================
+
+Currently, there are comment-start and comment-end options in an ``@o`` command, but this is inconsistent with the Jinja templates used
+for weaving.
+A better choice is an ``-prefix '# {{chunk.position}}'`` should be used. Or maybe ``-prefix '/* {{chunk.position}} */'`` or whatever's appropriate for the tangled language. Or perhaps yet-another-macro definition could be provided.
+
+The idea is that the tangling operation would reference this template to inject one extra line of code at the prevailing indent.
+
+Cross-References
+================
+
+There are four ways to denote cross-reference information. 
+
+-   Nothing. 
+
+-   The immediate reference. 
+
+-   The two variants on full paths: 
+
+    -   top-down ``→ Named (1) / → Sub-Named (2) / → Sub-Sub-Named (3)``
+
+    -   bottom-up ``→ Sub-Sub-Named (3) ∈ → Sub-Named (2) ∈ → Named (1)``
+
+One of these must be part of the ``code_end()`` macro. For example, a ``code_xref()`` macro would be part of ``code_end()``. 
+This means picking the desired ``code_xref()`` macro definition at the command line. 
+Select among the four defined alternatives. ``--xref immediate`` would create
+
+::
+
+    {%- macro code_xref() %}{{immediate(chunk)}}{% endmacro -%}
+
+The ``--xref nothing`` would skip the definition which would silently do nothing in Jinja.  
+
 
 Add Tangle-Only Output
 ======================
@@ -27,6 +62,16 @@ has three things:
 - A "test cases for the book's code" output file, with a ``@o test_examples.py @{ def test_ex1(): etc. @}`` not woven into the main text.
 
 This is slightly different from the original use case of *all the code* being present in the documentation.
+
+Multiple Template Choices
+=========================
+
+A chunk of code can include a template selector. ``--style=console``, ``--style=bash``, ``--style=python``, etc. This can
+be tied to ``pygments`` styling directly. Or It can lead to a ``:language:`` line in an RST weaver template. Or something
+a bit more complex in a LaTeX weaver template. 
+
+This option alters both ``begin_code()`` and ``end_code()`` macros. Note that *all* of the alternative styles
+must cooperate with *all* of the xref options, by using the ``code_xref()`` macro.
 
 [Completed] Add PlantUML Support
 =================================
