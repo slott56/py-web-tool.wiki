@@ -34,7 +34,7 @@ expression in the block of code without forcing the author to do this:
         the code
     @}
 
-This would work. It has two problems: ut pushes the comment injection into each block of code, and this technique makes the comment marker visible in the woven  output.
+This would work. Explicit markers have two problems: they push the comment injection into each block of code, and they make the comment marker visible in the woven  output.
 
 The idea is that the tangling operation would reference this template to inject one extra line of code at the prevailing indent.
 
