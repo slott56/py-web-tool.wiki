@@ -18,7 +18,7 @@ Jinja for Tangled Line Numbers
 
 Currently, there are comment-start and comment-end options in an ``@o`` command, but this is inconsistent with the Jinja templates used
 for weaving.
-A better choice is an ``-position '# {{chunk.position}}'`` should be used. Or maybe ``-position '/* {{chunk.position}} */'`` or whatever's appropriate for the tangled language. Or perhaps yet-another-macro definition could be provided.
+A better choice is ``-position '# {{chunk.position}}'``. This means ``-position '/* {{chunk.position}} */'`` (or whatever's appropriate for the tangled language) can be used.
 
 Note that this permits injecting other **PyWebTool** details into the tangled output. The net efffect is simular to including an implicit ``@( @)``
 expression in the block of code without forcing the author to do this:
